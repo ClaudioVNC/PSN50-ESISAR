@@ -44,6 +44,12 @@ void sobel_filter(hls::stream<axis_pixel_t>& in_stream,
 
     while (true) {
 #pragma HLS PIPELINE II=1
+#ifndef __SYNTHESIS__
+        // A finite, preloaded input stream ends C simulation, not hardware.
+        if (in_stream.empty()) {
+            break;
+        }
+#endif
         axis_pixel_t input_pixel = in_stream.read();
         axis_pixel_t output_pixel = input_pixel;
 
