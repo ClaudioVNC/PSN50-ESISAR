@@ -4,6 +4,11 @@ Este guia documenta como transformar o filtro Sobel em C++ em um IP de hardware 
 
 > **Limite deste procedimento:** ao final, o IP Sobel aparece como bloco no Vivado, mas ainda não está conectado a uma câmera, a uma saída de vídeo ou a um caminho de dados AXI. A Pcam não será lida e a FPGA não executará o filtro só por adicionar o bloco.
 
+A escolha do filtro pelos switches será feita por uma aplicação C bare-metal
+no ARM, separada do código HLS. Veja a [seleção em software](../sw/README.md)
+para as regras e a ligação proposta via AXI GPIO. O hardware ainda precisa
+encaminhar o fluxo de vídeo escolhido pelo software.
+
 ## Requisitos
 
 - Vivado 2019.2 e Vitis HLS 2019.2 instalados.
@@ -97,6 +102,11 @@ Se não aparecer, reabra **IP Repository**, confirme o caminho e atualize/rescan
 This guide documents how to turn the Sobel filter written in C++ into a hardware IP using HLS and make that IP available in an existing Vivado project. It covers creating the filter files, HLS synthesis, IP export, and adding the IP to a Block Design.
 
 > **Scope limitation:** at the end of this procedure, the Sobel IP appears as a block in Vivado, but it is not connected to a camera, video output, or AXI data path. The Pcam will not be read, and the FPGA will not run the filter just because the block was added.
+
+Switch-based filter selection runs in a separate bare-metal C application on
+the ARM, not in HLS. See [software selection](../sw/README.md) for the rules
+and proposed AXI GPIO connection. Hardware must still route the video stream
+selected by the software.
 
 ## Requirements
 
